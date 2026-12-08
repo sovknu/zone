@@ -1745,3 +1745,175 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ------------------------------------------------- guide / 3D cover */
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+
+.guide-visual {
+  perspective: 1500px;
+  perspective-origin: 65% 45%;
+}
+
+.doc-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.414;
+  transform: rotateY(-20deg) rotateX(6deg);
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 0.68, 0.32, 1);
+}
+
+.guide-visual:hover .doc-3d,
+.guide-visual:focus-within .doc-3d {
+  transform: rotateY(-8deg) rotateX(2deg);
+}
+
+.doc-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 30px 26px 26px 36px;
+  border: 1px solid rgba(242, 201, 76, 0.24);
+  border-radius: 3px 9px 9px 3px;
+  background:
+    radial-gradient(115% 70% at 84% 6%, rgba(242, 201, 76, 0.18), transparent 62%),
+    linear-gradient(150deg, #1a2434 0%, #111a26 55%, #0b1018 100%);
+  box-shadow: 26px 34px 52px rgba(0, 0, 0, 0.62), inset 0 0 60px rgba(0, 0, 0, 0.5);
+  color: var(--z-text);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* корінець */
+.doc-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.12) 78%, rgba(255, 255, 255, 0.05));
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* обріз сторінок */
+.doc-cover::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: -10px;
+  width: 11px;
+  border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(90deg, #e4ddcd 0 1px, #b9b1a0 1px 2px);
+  transform: rotateY(26deg);
+  transform-origin: left center;
+  opacity: 0.9;
+}
+
+.doc-kicker {
+  margin-top: 4px;
+  color: var(--z-gold);
+  font-family: var(--z-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.doc-title {
+  margin-top: auto;
+  color: #f7f2e7;
+  font-family: var(--z-display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+}
+
+.doc-foot {
+  color: var(--z-dim);
+  font-family: var(--z-body);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-copy {
+  max-width: 580px;
+}
+
+.guide-eyebrow {
+  margin: 0 0 14px;
+  color: var(--z-gold);
+  font-family: var(--z-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.guide-copy h2 {
+  margin: 0 0 20px;
+  color: #f5f0e6;
+  font-family: var(--z-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+
+.guide-text {
+  margin: 0 0 30px;
+  color: #c9c4b7;
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+
+.guide-btn {
+  text-decoration: none;
+}
+
+.guide-btn .arrow {
+  transition: transform 0.18s ease;
+}
+
+.guide-btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 920px) {
+  .guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .guide-visual {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 560px) {
+  .doc-title {
+    font-size: 18px;
+  }
+
+  .doc-cover {
+    padding: 24px 20px 20px 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-3d {
+    transition: none;
+  }
+}
