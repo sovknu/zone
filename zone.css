@@ -797,12 +797,22 @@
   font-size: 6.75px;
 }
 
-/* Підпис над точкою, коли праворуч уже зайнято сусідньою міткою. */
+/* Підпис над точкою — коли праворуч і знизу місце зайняте сусідніми мітками. */
 .map-marker.marker-above .map-label {
   top: auto;
   right: auto;
   bottom: 13px;
   left: -6px;
+  transform: none;
+}
+
+/* Підпис під точкою — для точок, що стоять щільно одна під одною. */
+.map-marker.marker-below .map-label {
+  top: 13px;
+  right: auto;
+  bottom: auto;
+  left: -6px;
+  transform: none;
 }
 
 .map-note {
