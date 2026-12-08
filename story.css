@@ -281,6 +281,17 @@
   margin-inline: auto;
 }
 
+/* Заголовне фото з невеликим оригіналом: тримаємо ширину, де воно не милиться. */
+.story-photo.is-narrow {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.story-photo.is-narrow img,
+.story-photo.is-narrow figcaption {
+  max-width: 100%;
+}
+
 /* ------------------------------------------------------------------ foot */
 
 .story-foot {
