@@ -250,6 +250,31 @@
   font-size: clamp(22px, 2.6vw, 27px);
 }
 
+/* --------------------------------------------------------- inline photo */
+
+.story-inline {
+  margin: 38px 0;
+}
+
+.story-inline img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  filter: saturate(0.94) brightness(0.95) contrast(1.03);
+}
+
+.story-inline figcaption {
+  margin-top: 12px;
+  color: #d8c68d;
+  font-family: var(--z-quote);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: right;
+}
+
 /* ------------------------------------------------------------------ foot */
 
 .story-foot {
