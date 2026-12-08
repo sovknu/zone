@@ -1722,15 +1722,6 @@
   }
 }
 
-@media (max-width: 560px) {
-  .map-marker[data-story='serhii'] .map-label {
-    top: auto;
-    right: auto;
-    bottom: 13px;
-    left: -6px;
-  }
-}
-
 @media (max-width: 400px) {
   .hero-title {
     font-size: 40px;
