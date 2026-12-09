@@ -219,6 +219,8 @@
   markers.forEach((marker) => {
     // Маркери, що вже ведуть на сторінку історії, лишаємо навігації.
     if (marker.tagName === 'A') return
+    // Історії, які ще опрацьовуються, показують лише підказку «незабаром».
+    if (marker.classList.contains('marker-pending')) return
     marker.addEventListener('click', () => highlightStory(marker))
   })
 

@@ -2358,3 +2358,40 @@
   background: rgba(255, 122, 106, 0.09);
   color: #ffd9d2;
 }
+/* Точки історій, які ще опрацьовуються: сіра заливка й пунктирне коло. */
+.map-marker.marker-pending .map-dot {
+  background: #9aa4b1;
+  box-shadow: 0 0 0 4px rgba(154, 164, 177, 0.14), 0 0 14px rgba(154, 164, 177, 0.22);
+}
+
+.map-marker.marker-pending .map-dot::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed rgba(173, 181, 193, 0.85);
+  border-radius: 50%;
+}
+
+.map-marker.marker-pending .map-label {
+  color: #c6cdd8;
+}
+
+.map-marker.marker-pending:hover .map-dot,
+.map-marker.marker-pending:focus-visible .map-dot {
+  box-shadow: 0 0 0 6px rgba(154, 164, 177, 0.2), 0 0 20px rgba(154, 164, 177, 0.3);
+}
+
+/* Проміжний розмір підпису — між обласним центром і селом. */
+.map-marker.marker-medium .map-label {
+  font-size: 10px;
+}
+/* На вузьких екранах підпис Токмака піднімається над точкою, щоб не лягати на Маріуполь. */
+@media (max-width: 560px) {
+  .map-marker[data-soon="Токмак"] .map-label {
+    top: auto;
+    right: auto;
+    bottom: 13px;
+    left: -6px;
+    transform: none;
+  }
+}
