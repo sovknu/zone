@@ -2353,3 +2353,8 @@
   background-color: #1d2838;
   color: #ffd96e;
 }
+.form-status.is-error {
+  border: 1px solid rgba(255, 122, 106, 0.4);
+  background: rgba(255, 122, 106, 0.09);
+  color: #ffd9d2;
+}

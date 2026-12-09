@@ -383,22 +383,30 @@ const RAIONS = {
     data.set('settlement', form.querySelector('#fieldSettlement')?.value.trim() ?? '')
     data.set('contact', form.querySelector('#fieldContact')?.value.trim() ?? '')
     data.set('story', storyInput?.value.trim() ?? '')
+    data.set('consent', form.querySelector('#fieldConsent')?.checked ? '1' : '0')
     for (const file of selected) data.append('files', file, file.name)
     return data
   }
 
+  // Сторінка лежить і на GitHub Pages, і на oldesign.pp.ua; приймає історії сервер
+  // oc-status, бо статичний хостинг не вміє приймати POST із файлами.
+  const STORY_ENDPOINT = location.hostname.endsWith('github.io')
+    ? 'https://oldesign.pp.ua/zone/api/story'
+    : '/zone/api/story'
+
   /**
-   * Надсилання історії модератору. Наступний етап — POST у чатбот Telegram;
-   * поки що форма працює в демонстраційному режимі й нікуди не надсилає дані.
+   * Надсилає історію на сервер, який переправляє її модератору в Telegram.
    * @param {FormData} payload - заповнені поля та прикріплені файли
-   * @returns {Promise<{ok: boolean}>} результат надсилання
+   * @returns {Promise<{ok: boolean, files?: number}>} відповідь сервера
    */
   const sendStory = async (payload) => {
-    // TODO: замінити на запит до бота, наприклад:
-    // await fetch('/zone/api/story', { method: 'POST', body: payload })
-    void payload
-    await new Promise((resolve) => setTimeout(resolve, 400))
-    return { ok: false, demo: true }
+    const response = await fetch(STORY_ENDPOINT, { method: 'POST', body: payload })
+    const body = await response.json().catch(() => null)
+    if (!response.ok || body === null || body.ok !== true) {
+      const detail = body !== null && typeof body.error === 'string' ? body.error : 'Сервер не прийняв історію.'
+      throw new Error(detail)
+    }
+    return body
   }
 
   form.addEventListener('submit', async (event) => {
@@ -416,10 +424,21 @@ const RAIONS = {
       const result = await sendStory(collect())
       if (statusBox !== null) {
         statusBox.hidden = false
-        statusBox.className = `form-status ${result.ok ? 'is-ok' : 'is-demo'}`
-        statusBox.innerHTML = result.ok
-          ? '<strong>Дякуємо!</strong> Вашу історію отримано. Модератор зв’яжеться з вами, якщо потрібно щось уточнити.'
-          : '<strong>Дякуємо, форму заповнено.</strong> Зараз вона працює в демонстраційному режимі й нічого не надсилає. Щоб історія не загубилася, надішліть її на <a href="mailto:zona.ne.povernennia@gmail.com">zona.ne.povernennia@gmail.com</a> — або зачекайте, поки ми підключимо надсилання.'
+        statusBox.className = 'form-status is-ok'
+        statusBox.innerHTML = `<strong>Дякуємо!</strong> Вашу історію надіслано модератору${result.files > 0 ? ` разом із файлами (${result.files})` : ''}. Якщо потрібно щось уточнити, з вами зв’яжуться.`
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+      form.reset()
+      selected.length = 0
+      renderFiles()
+      updateCounter()
+      if (raionSelect !== null) raionSelect.disabled = true
+    } catch (error) {
+      if (statusBox !== null) {
+        statusBox.hidden = false
+        statusBox.className = 'form-status is-error'
+        const detail = error instanceof Error ? error.message : 'Невідома помилка.'
+        statusBox.innerHTML = `<strong>Не вдалося надіслати.</strong> ${detail} Спробуйте ще раз або напишіть на <a href="mailto:zona.ne.povernennia@gmail.com">zona.ne.povernennia@gmail.com</a>.`
         statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' })
       }
     } finally {
