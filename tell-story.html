@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="uk" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Розповісти свою історію — Зона (не)повернення</title>
+  <meta name="description" content="Форма для надсилання власної історії про досвід окупації: текст, фото, документи чи відео. Матеріали переглядає модератор, публікація — лише за вашою згодою.">
+  <meta name="theme-color" content="#0b1018">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Розповісти свою історію">
+  <meta property="og:description" content="Поділіться своїм досвідом: текст, фото, документи чи відео. Публікація — лише після вашої згоди.">
+  <meta property="og:url" content="https://oldesign.pp.ua/zone/tell-story.html">
+  <meta property="og:locale" content="uk_UA">
+  <link rel="canonical" href="https://oldesign.pp.ua/zone/tell-story.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1018'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23f2c94c'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="/zone/assets/fonts/playfair-display-400-normal-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/zone/assets/fonts/inter-400-normal-cyrillic.woff2" crossorigin>
+  <link rel="stylesheet" href="/zone/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/zone/zone.css?v=9">
+  <script>document.documentElement.classList.replace('no-js', 'js')</script>
+</head>
+<body class="zone-page">
+  <div class="zone" id="zone">
+    <a class="skip-link" href="#main">Перейти до змісту</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="/zone/" aria-label="Зона (не)повернення — на головну">
+          <span class="brand-name">Зона <em>(не)</em>повернення</span>
+        </a>
+
+        <nav class="nav" id="siteNav" aria-label="Основна навігація">
+          <a class="nav-link" href="/zone/#top">Головна</a>
+          <a class="nav-link" href="/zone/#stories">Історії</a>
+          <a class="nav-link" href="/zone/#map">Карта</a>
+          <a class="nav-link" href="/zone/#about">Про проєкт</a>
+          <a class="nav-link" href="/zone/#methodology">Методологія</a>
+          <a class="nav-link" href="/zone/#author">Про авторку</a>
+        </nav>
+
+        <a class="btn btn-gold header-cta" href="/zone/tell-story.html">Поділитися історією</a>
+
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Відкрити меню">
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <nav class="mobile-nav" aria-label="Мобільна навігація">
+          <a href="/zone/#top">Головна</a>
+          <a href="/zone/#stories">Історії</a>
+          <a href="/zone/#map">Карта</a>
+          <a href="/zone/#about">Про проєкт</a>
+          <a href="/zone/#methodology">Методологія</a>
+          <a href="/zone/#author">Про авторку</a>
+        </nav>
+        <a class="btn btn-gold mobile-cta" href="/zone/tell-story.html">Поділитися історією</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="form-section" aria-labelledby="formTitle">
+        <div class="container">
+          <header class="form-head">
+            <p class="form-kicker">
+              <a href="/zone/">Головна</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <span>Поділитися історією</span>
+            </p>
+            <h1 class="form-title" id="formTitle">Розповісти свою <em>історію</em></h1>
+            <p class="form-lead">Якщо ви пережили окупацію, виїзд або повернення — ваша розповідь важлива. Розкажіть її своїми словами: модератор прочитає, уточнить деталі й лише після вашої згоди передасть матеріал на публікацію.</p>
+            <ul class="form-promises">
+              <li>Нічого не публікуємо без вашої згоди.</li>
+              <li>Можна анонімно — ім’я побачать лише модератори.</li>
+              <li>Можна додати фото, документи чи відео.</li>
+            </ul>
+          </header>
+
+          <form class="story-form" id="storyForm" novalidate>
+            <div class="field" data-field="name">
+              <label class="field-label" for="fieldName">Ім’я</label>
+              <input class="input" id="fieldName" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" aria-describedby="nameHint">
+              <p class="field-hint" id="nameHint">Ім’я потрібне модератору для зв’язку. На сайті воно з’явиться лише за вашою згодою.</p>
+              <label class="check">
+                <input type="checkbox" id="fieldAnonymous" name="anonymous">
+                <span class="check-text">
+                  Опублікувати анонімно
+                  <span class="check-hint" data-anon-hint hidden>У публікації буде лише ваша розповідь — без імені.</span>
+                </span>
+              </label>
+              <p class="field-error" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="settlement">
+              <label class="field-label" for="fieldSettlement">Населений пункт</label>
+              <input class="input" id="fieldSettlement" name="settlement" type="text" placeholder="Село, селище або місто" aria-describedby="settlementHint">
+              <p class="field-hint" id="settlementHint">Де відбувалася історія. Якщо не хочете вказувати точно — напишіть лише район.</p>
+              <p class="field-error" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field" data-field="region">
+                <label class="field-label" for="fieldRegion">Область</label>
+                <select class="select" id="fieldRegion" name="region">
+                  <option value="">Оберіть область</option>
+                </select>
+                <p class="field-error" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="raion">
+                <label class="field-label" for="fieldRaion">Район</label>
+                <select class="select" id="fieldRaion" name="raion" disabled>
+                  <option value="">Спершу оберіть область</option>
+                </select>
+                <p class="field-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="contact">
+              <label class="field-label" for="fieldContact">Контакт для зв’язку <span class="field-optional">необов’язково</span></label>
+              <input class="input" id="fieldContact" name="contact" type="text" autocomplete="email" placeholder="Email, телефон або нік у Telegram" aria-describedby="contactHint">
+              <p class="field-hint" id="contactHint">Не публікується. Потрібен лише для уточнень і погодження тексту.</p>
+              <p class="field-error" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="story">
+              <label class="field-label" for="fieldStory">Моя історія</label>
+              <textarea class="textarea" id="fieldStory" name="story" rows="10" placeholder="Що сталося, коли і як це вплинуло на вас? Пишіть так, як зручно — модератор допоможе зі структурою." aria-describedby="storyHint"></textarea>
+              <div class="field-meta">
+                <p class="field-hint" id="storyHint">Не обов’язково писати літературно — важливі деталі та ваша власна інтонація.</p>
+                <span class="field-counter" id="storyCounter">0 символів</span>
+              </div>
+              <p class="field-error" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="files">
+              <span class="field-label">Файли <span class="field-optional">необов’язково</span></span>
+              <div class="dropzone" id="dropzone">
+                <svg class="dropzone-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <p class="dropzone-title">Перетягніть файли сюди або <label class="dropzone-link" for="fieldFiles">оберіть на пристрої</label></p>
+                <p class="dropzone-hint">До 5 файлів, до 25 МБ кожен: doc, docx, pdf, rtf, txt, jpg, png, webp, heic, mp4, mov, mp3</p>
+                <input class="sr-only" id="fieldFiles" name="files" type="file" multiple accept=".doc,.docx,.pdf,.rtf,.txt,.jpg,.jpeg,.png,.webp,.heic,.mp4,.mov,.m4v,.mp3,.m4a,.wav">
+              </div>
+              <ul class="file-list" id="fileList"></ul>
+              <p class="field-error" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="consent">
+              <label class="check">
+                <input type="checkbox" id="fieldConsent" name="consent">
+                <span class="check-text">
+                  Я погоджуюсь на опрацювання матеріалів командою проєкту
+                  <span class="check-hint">Модератор може зв’язатися зі мною, щоб уточнити деталі. Публікація — лише після мого підтвердження.</span>
+                </span>
+              </label>
+              <p class="field-error" role="alert"></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-gold form-submit" type="submit">Надіслати історію <span class="arrow" aria-hidden="true">→</span></button>
+              <p class="form-note">Ваші дані бачать лише модератори проєкту.</p>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" hidden></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 «Зона (не)повернення». Демонстраційна версія лендінгу.</p>
+        <p class="credits">
+          Карта: TUBS / Wikimedia Commons, CC BY-SA 3.0. Шрифти: Playfair Display, Inter, Cormorant Garamond (SIL OFL).
+        </p>
+      </div>
+    </footer>
+
+    <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+  </div>
+
+  <noscript><p class="noscript-note">Для надсилання форми потрібен JavaScript. Напишіть нам на zona.ne.povernennia@gmail.com.</p></noscript>
+  <script src="/zone/zone.js" defer></script>
+  <script src="/zone/story-form.js" defer></script>
+</body>
+</html>
